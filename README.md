@@ -1,10 +1,8 @@
-# رصد ذكي — Smart Field Triage
+# Rasd Thaki «رصد ذكي» — Smart Field Triage
 
-رصد ذكي هو مشروع تدريبي أبنيه للتمرّن والاستعداد لهاكاثون — محاولة للتعلّم والتجربة، وليس منتجًا نهائيًا.
+Rasd Thaki is a training and practice project I am building to learn and prepare for a hackathon. It is a learning attempt, not a finished product.
 
-فكرة المشروع: استقبال بلاغات ميدانية نصية وفرزها بمساعدة الذكاء الاصطناعي، بحيث يحدد النظام نوع الخطر وأولويته والفريق المسؤول والإجراء الفوري المقترح، بدل قراءة كل بلاغ يدويًا من الصفر.
-
-> **Note:** This is a learning / practice project built in preparation for a hackathon. It is a work in progress, not a finished product.
+The idea: receive written field reports and triage them with the help of AI, so the system identifies the hazard type, its priority, the responsible team, and the suggested immediate action, instead of reading every report manually from scratch.
 
 ## What it does
 
