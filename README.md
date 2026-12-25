@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rasd Thaki «رصد ذكي» — Smart Field Triage
 
-## Getting Started
+Rasd Thaki is a training and practice project I am building to learn and prepare for a hackathon. It is a learning attempt, not a finished product.
 
-First, run the development server:
+The idea: receive written field reports and triage them with the help of AI, so the system identifies the hazard type, its priority, the responsible team, and the suggested immediate action, instead of reading every report manually from scratch.
+
+## What it does
+
+A user submits a field report (free text, with an optional location). The app is being built to send that report to Google's Gemini API, which returns a structured triage:
+
+- **Hazard type** — what kind of incident this is
+- **Priority** — how urgent it is
+- **Responsible team** — who should handle it
+- **Immediate action** — what to do first
+
+## Tech stack
+
+- **Next.js** (App Router) + **TypeScript**
+- **Tailwind CSS** for styling, Arabic RTL interface
+- **Google Gemini API** for report triage (called from a backend API route, never from the browser)
+- **Supabase** — planned, for storing reports
+
+## Current status
+
+Built locally so far:
+
+- ✅ Arabic RTL report form — report text plus optional location
+- ✅ Confirmation card shown after submitting a report
+- 🔜 Next: connect Gemini through a backend API route and display the triage result (hazard type, priority, responsible team, immediate action)
+- 🔜 Later: save reports to Supabase
+
+> The application code currently lives on my laptop and has not been pushed yet — this repository starts with documentation and will receive the code as the project progresses.
+
+## Run locally
+
+```bash
+npm install
+```
+
+Create a `.env.local` file in the project root with your own Gemini API key (free from Google AI Studio):
+
+```bash
+GEMINI_API_KEY=your_key_here
+```
+
+Then start the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pushing the local code to this repo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+From inside the local project folder:
 
-## Learn More
+```bash
+git init
+git add .
+git commit -m "Initial commit: report form"
+git branch -M main
+git remote add origin https://github.com/bayanAli22/rasd-thaki.git
+git pull origin main --allow-unrelated-histories
+git push -u origin main
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+⚠️ **Never commit `.env.local` or your `GEMINI_API_KEY`.** The `.gitignore` in this repo already excludes `.env*.local` — keep it that way. If a key ever gets pushed, revoke it in Google AI Studio and create a new one.
