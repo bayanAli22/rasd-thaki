@@ -9,11 +9,19 @@ export default function Home() {
     report: string;
     location: string;
   } | null>(null);
+  const [result, setResult] = useState("");
+  async function handleSubmit(e: React.FormEvent) {
+  e.preventDefault();
+  setSubmitted({ report, location });
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setSubmitted({ report, location });
-  }
+  const res = await fetch("/api/triage", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ report, location }),
+  });
+  const data = await res.json();
+  setResult(data.result);
+}
 
   return (
     <main dir="rtl" className="mx-auto flex min-h-screen max-w-xl flex-col gap-6 p-8">
@@ -62,6 +70,7 @@ export default function Home() {
           )}
         </section>
       )}
+      {result && <pre className="rounded-lg border p-4 whitespace-pre-wrap">{result}</pre>}
     </main>
   );
 }
